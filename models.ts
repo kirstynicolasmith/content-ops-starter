@@ -1,25 +1,25 @@
 // models.ts
-import { DocumentField, FieldType } from '@stackbit/types';
+import { DocumentField } from '@stackbit/types';
 
 type SimpleModel = {
-    name: string;
-    type: 'document';
-    fields: DocumentField<FieldType>[];
+  name: string;
+  type: 'document';
+  fields: DocumentField[]; // <-- remove generic
 };
 
 export const allModels: Record<string, SimpleModel> = {
-    page: {
-        name: 'page',
-        type: 'document',
-        fields: [
-            {
-                name: 'title',
-                type: 'string',
-            },
-            {
-                name: 'content',
-                type: 'richText',
-            },
-        ],
-    },
+  page: {
+    name: 'page',
+    type: 'document',
+    fields: [
+      {
+        name: 'title',
+        type: 'string',
+      },
+      {
+        name: 'content',
+        type: 'richText',
+      },
+    ],
+  },
 };
