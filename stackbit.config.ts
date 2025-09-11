@@ -1,15 +1,15 @@
-import * as allModels from './models';
-import type { GitContentSourceOptions } from '@stackbit/cms-core';
+import { allModels } from './models';
+import { GitContentSource } from '@stackbit/content-types';
 
-export const contentSource: GitContentSourceOptions = {
+export default {
+  // Use GitContentSource without 'gitUrl'
+  content: new GitContentSource({
     contentDirs: ['content'],
     models: Object.values(allModels),
     assetsConfig: {
-        referenceType: 'static',
-        staticDir: 'public',
+      referenceType: 'static',
+      staticDir: 'public',
     },
-    repository: {
-        type: 'git',
-        url: 'https://github.com/kirstynicolasmith/content-ops-starter.git',
-    },
+  }),
 };
+
