@@ -6,10 +6,7 @@ export default {
     new GitContentSource({
       contentDirs: ['content'],
       models: Object.values(allModels),
-      assetsConfig: {
-        referenceType: 'static',
-        staticDir: 'public',
-      },
+      assetsConfig: { referenceType: 'static', staticDir: 'public' },
     }),
   ],
 };
