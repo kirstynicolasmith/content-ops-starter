@@ -6,6 +6,7 @@ const gitContentSource = new GitContentSource({
     rootPath: __dirname,
     contentDirs: ['content'],
     models: Object.values(allModels),
+    gitUrl: 'https://github.com/kirstynicolasmith/content-ops-starter.git', // <-- add this line
     assetsConfig: {
         referenceType: 'static',
         staticDir: 'public',
@@ -31,8 +32,6 @@ export const config = defineStackbitConfig({
             .map((document) => {
                 let slug = (document.fields.slug as DocumentStringLikeFieldNonLocalized)?.value;
                 if (!slug) return null;
-                /* Remove the leading slash in order to generate correct urlPath
-                regardless of whether the slug is '/', 'slug' or '/slug' */
                 slug = slug.replace(/^\/+/, '');
                 switch (document.modelName) {
                     case 'PostFeedLayout':
