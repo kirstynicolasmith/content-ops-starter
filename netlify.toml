@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = ".next"
+
+[context.production.environment]
+  NETLIFY_AUTH_TOKEN = "your-token"
+  NETLIFY_SITE_ID = "your-site-id"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
