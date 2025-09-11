@@ -1,14 +1,23 @@
 // models.ts
-import { DocumentModel } from '@stackbit/types';
+import { Document, Field, FieldType } from '@stackbit/types';
 
-export const allModels: Record<string, DocumentModel> = {
+export const allModels: Record<string, Document> = {
   page: {
-    name: 'Page',
+    name: 'page',
+    label: 'Page',
     type: 'document',
     filePathPattern: 'content/pages/{slug}.md',
     fields: [
-      { name: 'title', type: 'string' },
-      { name: 'body', type: 'markdown' },
+      {
+        name: 'title',
+        label: 'Title',
+        type: 'string',
+      } as Field,
+      {
+        name: 'body',
+        label: 'Body',
+        type: 'markdown',
+      } as Field,
     ],
   },
 };
