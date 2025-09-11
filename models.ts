@@ -1,14 +1,14 @@
 // models.ts
-import { DocumentField, DocumentModel } from '@stackbit/types';
+import { DocumentField } from '@stackbit/types';
 
 export type FieldType = 'string' | 'richText';
 
-export const allModels: Record<string, DocumentModel> = {
+export const allModels = {
   page: {
     type: 'document',
     fields: [
       { type: 'string', name: 'title' },
       { type: 'richText', name: 'content' },
-    ],
+    ] as DocumentField<FieldType>[],
   },
 };
