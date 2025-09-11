@@ -4,7 +4,7 @@ import { DocumentField } from '@stackbit/types';
 type SimpleModel = {
   name: string;
   type: 'document';
-  fields: DocumentField[]; // <-- remove generic
+  fields: DocumentField[]; // <-- generic removed
 };
 
 export const allModels: Record<string, SimpleModel> = {
