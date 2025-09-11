@@ -6,7 +6,6 @@ const gitContentSource = new GitContentSource({
     rootPath: __dirname,
     contentDirs: ['content'],
     models: Object.values(allModels),
-    gitUrl: 'https://github.com/kirstynicolasmith/content-ops-starter.git', // <-- add this line
     assetsConfig: {
         referenceType: 'static',
         staticDir: 'public',
