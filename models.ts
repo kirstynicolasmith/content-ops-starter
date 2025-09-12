@@ -1,10 +1,20 @@
 // models.ts
-import { SimpleModel } from '@stackbit/types';
+
+// Define your own interface for models
+export interface Model {
+  type: 'document';
+  name: string;
+  fields: {
+    name: string;
+    type: string;
+    required?: boolean;
+  }[];
+}
 
 export type FieldType = 'string' | 'richText';
 
 // Post model
-export const Post: SimpleModel = {
+export const Post: Model = {
   type: 'document',
   name: 'post',
   fields: [
@@ -16,7 +26,7 @@ export const Post: SimpleModel = {
 };
 
 // Page model
-export const Page: SimpleModel = {
+export const Page: Model = {
   type: 'document',
   name: 'page',
   fields: [
@@ -26,4 +36,4 @@ export const Page: SimpleModel = {
 };
 
 // Export all models
-export const models: SimpleModel[] = [Post, Page];
+export const models: Model[] = [Post, Page];
